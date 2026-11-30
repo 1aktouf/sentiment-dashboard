@@ -1,0 +1,4 @@
+model,best params,train macro-F1,CV macro-F1,CV std,CV F1 (neg),CV accuracy,CV ROC-AUC
+Logistic Regression,"C=10, class_weight=None, ngram_range=(1, 2)",0.9856,0.9221,0.0012,0.8677,0.96,0.986
+Naive Bayes,"alpha=0.01, fit_prior=False, ngram_range=(1, 2)",0.8968,0.8769,0.0011,0.7979,0.9276,0.9748
+Linear SVM,"C=1, class_weight=None, ngram_range=(1, 2)",0.9896,0.9218,0.0014,0.8674,0.9597,0.9852

@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Dark mode is switched by a "dark" class on <html> (set by the theme toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens. Every colour in the app comes from here, so light and dark mode are each
+  defined once. Colour is reserved for MEANING: blue = positive, orange = negative,
+  grey = uncertain (the same colours as the report figures). Buttons and navigation use
+  neutral "ink" so they never look like a sentiment.
+*/
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --line: #e3e6eb;
+  --line-strong: #cfd4db;
+  --ink: #15181d;
+  --ink-2: #4a515c;
+  --ink-3: #737b87;
+  --accent: #15181d;        /* primary buttons */
+  --accent-ink: #ffffff;
+  --focus: #257de0;
+
+  --pos: #257de0;
+  --pos-soft: #e7f0fc;
+  --neg: #e0621f;
+  --neg-soft: #fdeee5;
+  --unc: #8a919c;
+  --unc-soft: #eef0f3;
+
+  --danger: #c8312b;
+  --danger-soft: #fdecea;
+  --ok: #1f8a4c;
+  --ok-soft: #e6f4ec;
+
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0f12;
+  --surface: #15181d;
+  --surface-2: #1c2026;
+  --line: #262b33;
+  --line-strong: #353c46;
+  --ink: #eef0f3;
+  --ink-2: #b4bac4;
+  --ink-3: #868e9a;
+  --accent: #eef0f3;
+  --accent-ink: #0d0f12;
+  --focus: #5aa2f2;
+
+  --pos: #4f9bf0;
+  --pos-soft: #14263d;
+  /* checked with the dataviz palette validator against --surface: grey and blue were too close
+     in lightness at first (ΔE 12.8 < 15), so the dark grey and orange were adjusted */
+  --neg: #e9773a;
+  --neg-soft: #3a2216;
+  --unc: #68707c;
+  --unc-soft: #22262d;
+
+  --danger: #f07167;
+  --danger-soft: #3a1d1b;
+  --ok: #4cc283;
+  --ok-soft: #15301f;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+/* Make the tokens available as Tailwind classes: bg-surface, text-ink-2, border-line, text-pos, ... */
+@theme inline {
+  --breakpoint-nav: 55rem; /* 880px: wide enough for the logo name next to the main navigation */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-focus: var(--focus);
+  --color-pos: var(--pos);
+  --color-pos-soft: var(--pos-soft);
+  --color-neg: var(--neg);
+  --color-neg-soft: var(--neg-soft);
+  --color-unc: var(--unc);
+  --color-unc-soft: var(--unc-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-feature-settings: "cv11", "ss01"; /* Inter's cleaner alternates */
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  /* Visible keyboard focus everywhere, never removed */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--pos) 25%, transparent);
+  }
+}
+
+/* Numbers line up in tables and stat tiles */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large data, raw and processed (links to both are in README.md)
+data/
+
+# Frontend (reinstalled with npm install / rebuilt with npm run build)
+node_modules/
+frontend/dist/
+
+# Built submission ZIPs (make_submission.py)
+submission/
+
+# Local database with accounts (recreated on startup)
+*.db
+*.db-journal
